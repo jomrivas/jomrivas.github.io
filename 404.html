@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>404 — jomrivas.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Space Grotesk',sans-serif;
+      background:#0D1B2A;color:#F8FAFF;
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      text-align:center;padding:2rem;
+    }
+    .wrap{max-width:500px}
+    .code{
+      font-family:'JetBrains Mono',monospace;
+      font-size:clamp(5rem,15vw,8rem);
+      font-weight:700;
+      background:linear-gradient(135deg,#1A6CF6,#00D4E8);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      line-height:1;margin-bottom:1.5rem;
+    }
+    h1{font-size:1.5rem;font-weight:600;margin-bottom:0.75rem}
+    p{color:#8896A5;font-size:0.95rem;line-height:1.7;margin-bottom:2.5rem}
+    a{
+      display:inline-flex;align-items:center;gap:0.5rem;
+      padding:0.85rem 1.75rem;
+      background:linear-gradient(135deg,#1A6CF6,#0e52c8);
+      color:#F8FAFF;text-decoration:none;
+      font-weight:600;border-radius:8px;
+      box-shadow:0 4px 24px rgba(26,108,246,0.35);
+      transition:all 0.3s ease;
+    }
+    a:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(26,108,246,0.5)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="code">404</div>
+    <h1>Página no encontrada</h1>
+    <p>La página que buscas no existe o fue movida. Vuelve al inicio para continuar.</p>
+    <a href="/">← Volver al inicio</a>
+  </div>
+</body>
+</html>

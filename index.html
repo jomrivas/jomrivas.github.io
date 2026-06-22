@@ -1,642 +1,679 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mauricio Rivas | QA Analyst & Functional Automation Engineer</title>
-    <meta name="description" content="Portafolio profesional de Mauricio Rivas, QA Analyst, Graphic Designer y Web Developer. Especialista en automatización, diseño UI/UX y desarrollo.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS (CDN for single file) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Tailwind Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                        heading: ['Montserrat', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#181f32',    // Fondo principal oscuro
-                            darker: '#111625',  // Fondo secundario oscuro
-                            blue: '#0066cc',    // Azul del logo
-                            cyan: '#00e5ff',    // Cyan/Menta del logo
-                            light: '#f8fafc',   // Texto claro
-                            gray: '#94a3b8'     // Texto secundario
-                        }
-                    },
-                    backgroundImage: {
-                        'gradient-brand': 'linear-gradient(to right, #0066cc, #00e5ff)',
-                        'pattern-chevron': 'url("data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M20 20.5l-10-10L12 9l8 8 8-8 1.5 1.5-10 10zM20 30.5l-10-10L12 19l8 8 8-8 1.5 1.5-10 10z\' fill=\'%23ffffff\' fill-opacity=\'0.03\' fill-rule=\'evenodd\'/%3E%3C/svg%3E")',
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mauricio Rivas — QA Analyst & Functional Automation Engineer. Especialista en automatización de pruebas, Robot Framework, Playwright y calidad de software." />
+  <meta name="keywords" content="QA Analyst, Automation Engineer, Robot Framework, Playwright, Selenium, El Salvador" />
+  <meta property="og:title" content="Mauricio Rivas | QA & Automation Engineer" />
+  <meta property="og:description" content="Especialista en aseguramiento de calidad y automatización funcional." />
+  <meta property="og:image" content="https://jomrivas.com/img/perfil_2026.jpg" />
+  <title>Mauricio Rivas | QA &amp; Automation Engineer</title>
 
-    <!-- Custom CSS for animations and specifics -->
-    <style>
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: #111625; }
-        ::-webkit-scrollbar-thumb { background: #0066cc; border-radius: 5px; }
-        ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-        /* Text Gradient Utility */
-        .text-gradient {
-            background: linear-gradient(to right, #0066cc, #00e5ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Fade-in Animation Classes */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Timeline styles */
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -5px;
-            top: 6px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #00e5ff;
-            border: 2px solid #181f32;
-        }
-
-        /* Justify text inside each section while preserving explicit centered blocks */
-        section {
-            text-align: justify;
-        }
-        /* Preserve elements explicitly centered (utility class) */
-        .text-center, .text-center * {
-            text-align: center !important;
-        }
-    </style>
-    
-    <!-- Icons (Lucide) -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="bg-brand-dark text-brand-light font-sans antialiased overflow-x-hidden selection:bg-brand-cyan selection:text-brand-darker">
+<body>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-brand-darker/90 backdrop-blur-md border-b border-white/5 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <a href="#inicio" class="flex items-center gap-2 group" aria-label="Ir al inicio">
-					<div class="transform group-hover:scale-105 transition-transform"><img src="img/logo.png" alt="logo" width="40" height="40" viewBox="0 0 100 100" /></div>
-                    <div class="flex flex-col">
-                        <span class="font-heading font-bold text-xl leading-none">Mauricio <span class="text-brand-cyan">Rivas</span></span>
-                        <span class="text-[0.65rem] text-brand-gray tracking-wider uppercase mt-1">QA Analyst | Functional Automation Engineer</span>
-                    </div>
-                </a>
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#sobre-mi" class="text-sm font-medium hover:text-brand-cyan transition-colors">Sobre Mí</a>
-                    <a href="#habilidades" class="text-sm font-medium hover:text-brand-cyan transition-colors">Habilidades</a>
-                    <a href="#experiencia" class="text-sm font-medium hover:text-brand-cyan transition-colors">Experiencia</a>
-                    <a href="#proyectos" class="text-sm font-medium hover:text-brand-cyan transition-colors">Proyectos</a>
-                    <a href="#voluntariado" class="text-sm font-medium hover:text-brand-cyan transition-colors">Voluntariado</a>
-                    <a href="#contacto" class="px-5 py-2 rounded-full bg-brand-blue hover:bg-brand-cyan hover:text-brand-darker transition-all font-medium text-sm">Contactar</a>
-                </div>
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-brand-light hover:text-brand-cyan focus:outline-none" aria-label="Abrir menú">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <header class="nav-header" id="navHeader">
+    <nav class="nav-inner">
+      <a href="#inicio" class="nav-logo">
+        <img src="https://jomrivas.com/img/logo_m_2026.png" alt="Mauricio Rivas" class="logo-nav" loading="lazy" />
+        <span>Mauricio Rivas</span>
+      </a>
 
-        <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-darker border-b border-white/10 absolute w-full">
-            <div class="px-4 pt-2 pb-6 space-y-2 shadow-xl">
-                <a href="#sobre-mi" class="block px-3 py-2 text-base font-medium hover:text-brand-cyan hover:bg-white/5 rounded-md mobile-link">Sobre Mí</a>
-                <a href="#habilidades" class="block px-3 py-2 text-base font-medium hover:text-brand-cyan hover:bg-white/5 rounded-md mobile-link">Habilidades</a>
-                <a href="#experiencia" class="block px-3 py-2 text-base font-medium hover:text-brand-cyan hover:bg-white/5 rounded-md mobile-link">Experiencia</a>
-                <a href="#proyectos" class="block px-3 py-2 text-base font-medium hover:text-brand-cyan hover:bg-white/5 rounded-md mobile-link">Proyectos</a>
-                <a href="#voluntariado" class="block px-3 py-2 text-base font-medium hover:text-brand-cyan hover:bg-white/5 rounded-md mobile-link">Voluntariado</a>
-                <a href="#contacto" class="block px-3 py-2 text-base font-medium text-brand-cyan hover:bg-white/5 rounded-md mobile-link">Contactar</a>
-            </div>
-        </div>
+      <ul class="nav-links">
+        <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
+        <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+        <li><a href="#experiencia" class="nav-link">Experiencia</a></li>
+        <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+        <li><a href="#voluntariado" class="nav-link">Voluntariado</a></li>
+        <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+      </ul>
+
+      <button class="nav-burger" id="navBurger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="inicio" class="relative min-h-screen flex items-center justify-center bg-pattern-chevron pt-20">
-            <!-- Background Glows -->
-            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-blue/20 rounded-full blur-[100px] pointer-events-none"></div>
-            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-cyan/10 rounded-full blur-[100px] pointer-events-none"></div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#sobre-mi" class="mobile-link">Sobre mí</a></li>
+        <li><a href="#habilidades" class="mobile-link">Habilidades</a></li>
+        <li><a href="#experiencia" class="mobile-link">Experiencia</a></li>
+        <li><a href="#proyectos" class="mobile-link">Proyectos</a></li>
+        <li><a href="#voluntariado" class="mobile-link">Voluntariado</a></li>
+        <li><a href="#contacto" class="mobile-link mobile-cta">Contactar</a></li>
+      </ul>
+    </div>
+  </header>
 
-            <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
-                <p class="text-brand-cyan font-medium tracking-widest uppercase mb-4 text-sm md:text-base">Hola, mi nombre es</p>
-                <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight">
-                    Mauricio <span class="text-gradient">Rivas</span>
-                </h1>
-                <h2 class="text-xl md:text-3xl text-brand-gray font-light mb-8 max-w-3xl mx-auto">
-                    Asegurando la calidad del software, diseñando experiencias visuales y desarrollando soluciones modernas.
-                </h2>
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-10">
-                    <a href="#proyectos" class="w-full sm:w-auto px-8 py-4 bg-gradient-brand text-white font-semibold rounded-full hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all transform hover:-translate-y-1">
-                        Ver Proyectos
-                    </a>
-                    <a href="#contacto" class="w-full sm:w-auto px-8 py-4 border-2 border-brand-cyan text-brand-cyan font-semibold rounded-full hover:bg-brand-cyan hover:text-brand-dark transition-all transform hover:-translate-y-1">
-                        Contactar
-                    </a>
-                </div>
-            </div>
-        </section>
+  <main>
 
-        <!-- Sobre Mí Section -->
-        <section id="sobre-mi" class="py-24 bg-brand-darker relative border-t border-white/5">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                    <div class="fade-in">
-                        <div class="flex items-center gap-4 mb-6">
-                            <h2 class="font-heading text-3xl md:text-4xl font-bold">Sobre Mí</h2>
-                            <div class="h-[2px] w-24 bg-gradient-brand"></div>
-                        </div>
-                        <p class="text-brand-gray mb-6 leading-relaxed">
-                            Soy un profesional multidisciplinario con pasión por la tecnología y el diseño. Mi trayectoria combina la precisión analítica de un <strong class="text-brand-light">QA Analyst</strong>, la creatividad visual de un <strong class="text-brand-light">Graphic Designer</strong> y la lógica estructurada de un <strong class="text-brand-light">Web Developer</strong>.
-                        </p>
-                        <p class="text-brand-gray mb-6 leading-relaxed">
-                            A lo largo de mi carrera, he evolucionado para integrar el diseño UI/UX pasando un poco por el desarrollo frontend y backend, hasta profesionalizarme en el area de QA y Automatizacion de pruebas funcionales. Asegurando siempre que el producto final no solo se vea bien, sino que funcione de manera impecable y automatizada.
-                        </p>
-                        <p class="text-brand-gray leading-relaxed">
-                            Me motiva aprender constantemente, lo que me ha llevado a dominar diversos lenguajes de programación y frameworks de automatización para optimizar flujos de trabajo y garantizar entregas de software de alta calidad.
-                        </p>
-                    </div>
-                    <div class="relative fade-in flex justify-center">
-                        <!-- Abstract Graphic / Photo Placeholder based on brand -->
-                        <div class="w-72 h-72 md:w-96 md:h-96 relative">
-                            <div class="absolute inset-0 border-4 border-brand-blue transform rotate-6 rounded-2xl transition-transform hover:rotate-12 duration-500"></div>
-                            <div class="absolute inset-0 bg-brand-dark border-2 border-brand-cyan transform -rotate-3 rounded-2xl flex items-center justify-center overflow-hidden transition-transform hover:-rotate-6 duration-500 z-10 shadow-2xl">
-                            <div>
-                                <img src="/img/profile_web26.jpg" alt="profile">
-                            </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <!-- ═══════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════ -->
+    <section class="hero" id="inicio">
+      <!-- Animated mesh background -->
+      <div class="hero-mesh"></div>
+      <div class="hero-grid-lines"></div>
 
-        <!-- Habilidades Section -->
-        <section id="habilidades" class="py-24 bg-brand-dark bg-pattern-chevron">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16 fade-in">
-                    <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4">Habilidades & Tecnologías</h2>
-                    <p class="text-brand-gray max-w-2xl mx-auto">Un conjunto de herramientas en constante crecimiento, enfocado en el aseguramiento de calidad, el desarrollo robusto y el diseño centrado en el usuario.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <!-- Categoría: QA & Automatización -->
-                    <div class="bg-brand-darker border border-white/5 rounded-2xl p-6 hover:border-brand-cyan/50 transition-colors fade-in">
-                        <div class="w-12 h-12 bg-brand-blue/10 rounded-lg flex items-center justify-center text-brand-cyan mb-6">
-                            <i data-lucide="check-circle" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-heading text-xl font-bold mb-4">QA & Automatización</h3>
-                        <ul class="space-y-3">
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-blue"></i> Robot Framework</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-blue"></i> Selenium</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-blue"></i> Cypress</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-blue"></i> Playwright</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-blue"></i> Testing Manual & API</li>
-                        </ul>
-                    </div>
-
-                    <!-- Categoría: Lenguajes -->
-                    <div class="bg-brand-darker border border-white/5 rounded-2xl p-6 hover:border-brand-blue/50 transition-colors fade-in" style="transition-delay: 100ms;">
-                        <div class="w-12 h-12 bg-brand-cyan/10 rounded-lg flex items-center justify-center text-brand-cyan mb-6">
-                            <i data-lucide="code-2" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-heading text-xl font-bold mb-4">Lenguajes</h3>
-                        <ul class="space-y-3">
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-cyan"></i> Python</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-cyan"></i> Java</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-cyan"></i> C#</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-cyan"></i> JavaScript / TypeScript</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-cyan"></i> HTML5 & CSS3</li>
-                        </ul>
-                    </div>
-
-                    <!-- Categoría: Herramientas -->
-                    <div class="bg-brand-darker border border-white/5 rounded-2xl p-6 hover:border-brand-cyan/50 transition-colors fade-in" style="transition-delay: 200ms;">
-                        <div class="w-12 h-12 bg-brand-blue/10 rounded-lg flex items-center justify-center text-brand-cyan mb-6">
-                            <i data-lucide="git-branch" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-heading text-xl font-bold mb-4">Herramientas & Dev</h3>
-                        <ul class="space-y-3">
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-blue"></i> Git & GitHub</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-blue"></i> CI/CD Pipelines</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-blue"></i> Metodologías Ágiles</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-blue"></i> Bases de Datos (SQL)</li>
-                        </ul>
-                    </div>
-
-                    <!-- Categoría: Diseño -->
-                    <div class="bg-brand-darker border border-white/5 rounded-2xl p-6 hover:border-brand-blue/50 transition-colors fade-in" style="transition-delay: 300ms;">
-                        <div class="w-12 h-12 bg-brand-cyan/10 rounded-lg flex items-center justify-center text-brand-cyan mb-6">
-                            <i data-lucide="pen-tool" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-heading text-xl font-bold mb-4">Diseño UI/UX</h3>
-                        <ul class="space-y-3">
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-cyan"></i> Figma / Adobe XD</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-cyan"></i> Ilustración Vectorial</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-cyan"></i> Branding & Identidad</li>
-                            <li class="flex items-center gap-2 text-brand-gray"><i data-lucide="chevron-right" class="w-4 h-4 text-brand-cyan"></i> Accesibilidad Web</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experiencia Section -->
-        <section id="experiencia" class="py-24 bg-brand-darker border-t border-white/5">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center gap-4 mb-16 fade-in">
-                    <h2 class="font-heading text-3xl md:text-4xl font-bold">Trayectoria Profesional</h2>
-                    <div class="h-[2px] flex-grow bg-white/10"></div>
-                </div>
-
-                <div class="relative border-l border-white/10 ml-3 space-y-12">
-                    
-                    <!-- Item Experiencia -->
-                    <div class="relative pl-8 timeline-item fade-in">
-                        <div class="mb-1 flex flex-col sm:flex-row sm:items-center justify-between">
-                            <h3 class="font-heading text-xl font-bold text-brand-light">QA Analyst & Automation Engineer</h3>
-                            <span class="text-brand-cyan text-sm font-medium mt-1 sm:mt-0">Actualidad</span>
-                        </div>
-                        <h4 class="text-brand-blue mb-3 font-medium">Proyectos Tecnológicos y QA</h4>
-                        <p class="text-brand-gray leading-relaxed">
-                            Diseño, ejecución y mantenimiento de scripts de automatización utilizando <strong class="text-brand-light">Selenium, Cypress y Playwright</strong>. Creación de entornos de prueba y flujos CI/CD mediante <strong class="text-brand-light">GitHub Actions</strong>. Garantizo la calidad del producto reduciendo tiempos de testing manual.
-                        </p>
-                    </div>
-
-                    <!-- Item Experiencia -->
-                    <div class="relative pl-8 timeline-item fade-in">
-                        <div class="mb-1 flex flex-col sm:flex-row sm:items-center justify-between">
-                            <h3 class="font-heading text-xl font-bold text-brand-light">Web Developer</h3>
-                            <span class="text-brand-cyan text-sm font-medium mt-1 sm:mt-0">Proyectos Recientes</span>
-                        </div>
-                        <h4 class="text-brand-blue mb-3 font-medium">Desarrollo Frontend & Backend</h4>
-                        <p class="text-brand-gray leading-relaxed">
-                            Desarrollo de aplicaciones web y plataformas utilizando <strong class="text-brand-light">Python, Java y C#</strong>. Implementación de interfaces de usuario modernas y responsivas, asegurando la integración fluida con servicios backend y bases de datos.
-                        </p>
-                    </div>
-
-                    <!-- Item Experiencia -->
-                    <div class="relative pl-8 timeline-item fade-in">
-                        <div class="mb-1 flex flex-col sm:flex-row sm:items-center justify-between">
-                            <h3 class="font-heading text-xl font-bold text-brand-light">Graphic Designer / UI-UX</h3>
-                            <span class="text-brand-cyan text-sm font-medium mt-1 sm:mt-0">Base Inicial</span>
-                        </div>
-                        <h4 class="text-brand-blue mb-3 font-medium">Diseño de Identidad Visual Corporativa</h4>
-                        <p class="text-brand-gray leading-relaxed">
-                            Creación de manuales de marca, logotipos, material POP y diseño de interfaces centradas en la experiencia del usuario. Esta base me permite hoy construir software que no solo es funcional, sino intuitivo y visualmente atractivo.
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Resume Section -->
-        <section id="resume" class="py-24 bg-brand-dark bg-pattern-chevron border-t border-white/5">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16 fade-in">
-                    <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4">Resume</h2>
-                    <p class="text-brand-gray max-w-2xl mx-auto">Un detalle completo de mi formación académica y experiencia profesional a lo largo de los años.</p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                    
-                    <!-- Columna Educación (reestructurada con cards compactas) -->
-                    <div class="fade-in">
-                        <div class="flex items-center gap-4 mb-10">
-                            <div class="w-12 h-12 bg-brand-cyan/10 rounded-xl flex items-center justify-center text-brand-cyan shadow-lg">
-                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-                            </div>
-                            <h3 class="font-heading text-2xl font-bold text-brand-light">Educación</h3>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <div class="bg-brand-darker border border-white/5 rounded-2xl p-6 hover:border-brand-cyan/50 transition-colors">
-                                <span class="text-brand-blue font-semibold text-sm tracking-wider uppercase bg-brand-blue/10 px-3 py-1 rounded-full">2022 - Presente</span>
-                                <h4 class="text-xl font-bold text-brand-light mt-4">Ingeniería en Sistemas y Computación</h4>
-                                <h5 class="text-brand-gray font-medium mb-3 mt-1">Universidad Tecnológica</h5>
-                                <p class="text-brand-gray text-sm leading-relaxed">Formación en desarrollo de software, bases de datos y redes; proyectos en aplicaciones web y automatización.</p>
-                            </div>
-
-                            <div class="bg-brand-darker border border-white/5 rounded-2xl p-6 hover:border-brand-blue/50 transition-colors">
-                                <span class="text-brand-blue font-semibold text-sm tracking-wider uppercase bg-brand-blue/10 px-3 py-1 rounded-full">2010 - 2011</span>
-                                <h4 class="text-xl font-bold text-brand-light mt-4">Licenciatura en Diseño Gráfico</h4>
-                                <h5 class="text-brand-gray font-medium mb-3 mt-1">Universidad Tecnológica</h5>
-                                <p class="text-brand-gray text-sm leading-relaxed">Fundamentos en branding, ilustración y diseño de interfaces aplicados a experiencias digitales.</p>
-                            </div>
-
-                            <div class="bg-brand-darker border border-white/5 rounded-2xl p-6 hover:border-brand-cyan/50 transition-colors">
-                                <span class="text-brand-blue font-semibold text-sm tracking-wider uppercase bg-brand-blue/10 px-3 py-1 rounded-full">2023 - 2025</span>
-                                <h4 class="text-xl font-bold text-brand-light mt-4">BIG SCHOOL / MoureDev.Pro</h4>
-                                <h5 class="text-brand-gray font-medium mb-3 mt-1">Curso: Desarrollo con IA</h5>
-                                <p class="text-brand-gray text-sm leading-relaxed">Introducción práctica a aplicaciones con IA y modelos de lenguaje.</p>
-                            </div>
-
-                            <div class="bg-brand-darker border border-white/5 rounded-2xl p-6 hover:border-brand-blue/50 transition-colors">
-                                <span class="text-brand-blue font-semibold text-sm tracking-wider uppercase bg-brand-blue/10 px-3 py-1 rounded-full">2024</span>
-                                <h4 class="text-xl font-bold text-brand-light mt-4">Diplomados & Certificaciones</h4>
-                                <h5 class="text-brand-gray font-medium mb-3 mt-1">ESIT · CONAMYPE · CERTIPROF</h5>
-                                <p class="text-brand-gray text-sm leading-relaxed">QA Testing, Comercio Electrónico, IA aplicada y fundamentos de Java/Python.</p>
-                            </div>
-
-                            <div class="bg-brand-darker border border-white/5 rounded-2xl p-6 hover:border-brand-cyan/50 transition-colors sm:col-span-2">
-                                <h4 class="text-xl font-bold text-brand-light mt-2">Cursos Adicionales</h4>
-                                <div class="flex flex-wrap gap-2 mt-3">
-                                    <span class="px-3 py-1 bg-white/5 text-brand-light rounded-full text-xs font-medium border border-white/10">Selenium</span>
-                                    <span class="px-3 py-1 bg-white/5 text-brand-light rounded-full text-xs font-medium border border-white/10">Robot Framework</span>
-                                    <span class="px-3 py-1 bg-white/5 text-brand-light rounded-full text-xs font-medium border border-white/10">Desarrollo Web</span>
-                                    <span class="px-3 py-1 bg-white/5 text-brand-light rounded-full text-xs font-medium border border-white/10">Testing</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Columna Experiencia Profesional -->
-                    <div class="fade-in" style="transition-delay: 100ms;">
-                        <div class="flex items-center gap-4 mb-10">
-                            <div class="w-12 h-12 bg-brand-blue/10 rounded-xl flex items-center justify-center text-brand-blue shadow-lg">
-                                <i data-lucide="briefcase" class="w-6 h-6"></i>
-                            </div>
-                            <h3 class="font-heading text-2xl font-bold text-brand-light">Experiencia Profesional</h3>
-                        </div>
-                        
-                        <div class="relative border-l-2 border-brand-cyan/30 ml-6 space-y-10 pb-4">
-                            <!-- Item Experiencia 1 -->
-                            <div class="relative pl-8">
-                                <div class="absolute w-4 h-4 bg-brand-cyan rounded-full -left-[9px] top-1 border-4 border-brand-dark"></div>
-                                <span class="text-brand-blue font-semibold text-sm tracking-wider uppercase bg-brand-blue/10 px-3 py-1 rounded-full">Año Inicio - Presente</span>
-                                <h4 class="text-xl font-bold text-brand-light mt-4">Ingeniero de Automatización Funcional | Julio 2024 - Presente</h4>
-                                <h5 class="text-brand-gray font-medium mb-3 mt-1">Almacenes Siman - El Salvador</h5>
-                                <p class="text-brand-gray text-sm leading-relaxed mb-4">
-                                    Diseño, desarrollo y mantenimiento de scripts de automatización utilizando Robot Framework y Selenium para aplicaciones web y móviles. Implementación de flujos CI/CD con GitHub Actions para optimizar el proceso de testing y garantizar entregas de software de alta calidad.
-                                </p>
-                            </div>
-                            
-                            <!-- Item Experiencia 2 -->
-                            <div class="relative pl-8">
-                                <div class="absolute w-4 h-4 bg-brand-blue rounded-full -left-[9px] top-1 border-4 border-brand-dark"></div>
-                                <span class="text-brand-blue font-semibold text-sm tracking-wider uppercase bg-brand-blue/10 px-3 py-1 rounded-full">Año - Año</span>
-                                <h4 class="text-xl font-bold text-brand-light mt-4">Analista QA Senior | Novimebre 2023 - Marzo2024</h4>
-                                <h5 class="text-brand-gray font-medium mb-3 mt-1">Grupo Unicomer / Visisble Outsource</h5>
-                                <p class="text-brand-gray text-sm leading-relaxed mb-4">
-                                    Liderazgo en la implementación de estrategias de aseguramiento de calidad, diseño de casos de prueba y ejecución de pruebas manuales y automatizadas. Colaboración con equipos multidisciplinarios para garantizar la entrega de software de alta calidad.
-                                </p>
-                            </div>
-                            
-                            <!-- Item Experiencia 3 -->
-                            <div class="relative pl-8">
-                                <div class="absolute w-4 h-4 bg-brand-blue rounded-full -left-[9px] top-1 border-4 border-brand-dark"></div>
-                                <span class="text-brand-blue font-semibold text-sm tracking-wider uppercase bg-brand-blue/10 px-3 py-1 rounded-full">Año - Año</span>
-                                <h4 class="text-xl font-bold text-brand-light mt-4">Analista QA | Septiembre 2019 - Noviembre 2023</h4>
-                                <h5 class="text-brand-gray font-medium mb-3 mt-1">TIGO El Salvador / OE SYSTEM</h5>
-                                <p class="text-brand-gray text-sm leading-relaxed mb-4">
-                                    Diseño y ejecución de casos de prueba manuales y automatizados para aplicaciones móviles y web. Colaboración con equipos de desarrollo para garantizar la calidad del software y la satisfacción del cliente.
-                                </p>
-                            </div>
-
-                            <!-- Item Experiencia 4 -->
-                            <div class="relative pl-8">
-                                <div class="absolute w-4 h-4 bg-brand-blue rounded-full -left-[9px] top-1 border-4 border-brand-dark"></div>
-                                <span class="text-brand-blue font-semibold text-sm tracking-wider uppercase bg-brand-blue/10 px-3 py-1 rounded-full">Año - Año</span>
-                                <h4 class="text-xl font-bold text-brand-light mt-4">UX/UIDesigner / Support QA | Octubre 2016 - Julio 2019</h4>
-                                <h5 class="text-brand-gray font-medium mb-3 mt-1">PAiC Business Development</h5>
-                                <p class="text-brand-gray text-sm leading-relaxed mb-4">
-                                    Diseño de interfaces, experiencia de usuario y material gráfico, colaborando estrechamente con equipos de desarrollo. Soporte técnico y aseguramiento de calidad para aplicaciones web y móviles.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-
-        <!-- Proyectos Destacados Section -->
-        <section id="proyectos" class="py-24 bg-brand-dark bg-pattern-chevron">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16 fade-in">
-                    <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4">Proyectos Destacados</h2>
-                    <p class="text-brand-gray max-w-2xl mx-auto">Una selección de trabajos donde aplico mis conocimientos en automatización, desarrollo y diseño.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    
-                    <!-- Proyecto Especial: FEL SV -->
-                    <div class="bg-gradient-to-br from-brand-darker to-[#0a101f] border border-brand-blue/30 rounded-2xl overflow-hidden group hover:border-brand-cyan/80 transition-all duration-300 relative fade-in">
-                        <!-- Etiqueta -->
-                        <div class="absolute top-4 right-4 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow-lg">En Desarrollo</div>
-                        
-                        <div class="p-8">
-                            <div class="w-14 h-14 bg-brand-cyan/10 rounded-xl flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform">
-                                <i data-lucide="receipt" class="w-7 h-7"></i>
-                            </div>
-                            <h3 class="font-heading text-2xl font-bold mb-3 text-brand-light">Proyecto FEL SV</h3>
-                            <p class="text-brand-cyan font-medium text-sm mb-4">Facturación Electrónica El Salvador</p>
-                            <p class="text-brand-gray mb-6 leading-relaxed">
-                                Un proyecto en desarrollo diseñado especialmente para mi esposa. Consiste en un sistema personalizado para la gestión de Facturación Electrónica, integrando automatización de procesos, gestión de base de datos segura y una interfaz de usuario altamente accesible.
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 bg-brand-blue/10 text-brand-blue rounded-full text-xs font-medium border border-brand-blue/20">C# / .NET</span>
-                                <span class="px-3 py-1 bg-brand-blue/10 text-brand-blue rounded-full text-xs font-medium border border-brand-blue/20">SQL</span>
-                                <span class="px-3 py-1 bg-brand-blue/10 text-brand-blue rounded-full text-xs font-medium border border-brand-blue/20">UI/UX</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Proyecto: QA Frameworks -->
-                    <div class="bg-brand-darker border border-white/5 rounded-2xl overflow-hidden group hover:border-brand-blue/50 transition-all duration-300 fade-in" style="transition-delay: 100ms;">
-                        <div class="p-8">
-                            <div class="w-14 h-14 bg-white/5 rounded-xl flex items-center justify-center text-brand-light mb-6 group-hover:scale-110 transition-transform">
-                                <i data-lucide="bot" class="w-7 h-7"></i>
-                            </div>
-                            <h3 class="font-heading text-2xl font-bold mb-3 text-brand-light">Ecosistema de Automatización</h3>
-                            <p class="text-brand-gray mb-6 leading-relaxed">
-                                Implementación de suites de pruebas automatizadas E2E utilizando Robot Framework, Cypress y Playwright. Integración continua en repositorios de GitHub para validación automática de pull requests y despliegues.
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 bg-white/5 text-brand-light rounded-full text-xs font-medium border border-white/10">Robot Framework</span>
-                                <span class="px-3 py-1 bg-white/5 text-brand-light rounded-full text-xs font-medium border border-white/10">Cypress</span>
-                                <span class="px-3 py-1 bg-white/5 text-brand-light rounded-full text-xs font-medium border border-white/10">Python</span>
-                                <span class="px-3 py-1 bg-white/5 text-brand-light rounded-full text-xs font-medium border border-white/10">GitHub Actions</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Voluntariado Section -->
-        <section id="voluntariado" class="py-24 bg-brand-darker relative border-t border-white/5 overflow-hidden">
-            <!-- Background element -->
-            <div class="absolute right-0 top-0 opacity-5 w-full h-full pointer-events-none flex justify-end items-center overflow-hidden">
-                 <i data-lucide="tent" class="w-96 h-96 text-white transform translate-x-1/4"></i>
-            </div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="flex flex-col md:flex-row items-center gap-12 fade-in">
-                    <div class="md:w-1/3 flex justify-center">
-                        <div class="w-48 h-48 bg-brand-dark rounded-full border-4 border-brand-cyan flex items-center justify-center shadow-[0_0_30px_rgba(0,229,255,0.2)]">
-                            <!-- Scout Icon conceptualization -->
-                            <i data-lucide="flame" class="w-20 h-20 text-brand-cyan"></i>
-                        </div>
-                    </div>
-                    <div class="md:w-2/3">
-                        <h2 class="font-heading text-3xl md:text-4xl font-bold mb-2">Siempre Listo Para Servir</h2>
-                        <h3 class="text-xl text-brand-cyan font-medium mb-6">Voluntariado en ASES (Asociación de Scouts de El Salvador)</h3>
-                        <p class="text-brand-gray leading-relaxed mb-4 text-lg">
-                            Más allá del código y los diseños, creo firmemente en el impacto social y el desarrollo de la comunidad. Soy miembro activo y voluntario en mi grupo Scout No. 1 Los Intrépidos, con sede en la Escuela Americana, San Salvador perteneciente a la <strong>Asociación de Scouts de El Salvador</strong>.
-                        </p>
-                        <p class="text-brand-gray leading-relaxed">
-                            El movimiento Scout me ha forjado habilidades y competencias invaluables que aplico en mi vida profesional: <strong>liderazgo, trabajo en equipo, resolución de problemas bajo presión y una sólida ética de valores.</strong> Dedicar tiempo a la formación de jóvenes es uno de mis proyectos de vida más importantes.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contacto Section -->
-        <section id="contacto" class="py-24 bg-brand-dark bg-pattern-chevron relative text-center">
-            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-1 bg-gradient-brand"></div>
-            
-            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 fade-in">
-                <h2 class="font-heading text-3xl md:text-5xl font-bold mb-6">¿Trabajamos Juntos?</h2>
-                <p class="text-brand-gray text-lg mb-10">
-                    Ya sea para un proyecto de automatización, diseño UI/UX, desarrollo web o simplemente para saludar, mi bandeja de entrada siempre está abierta.
-                </p>
-                <a href="mailto:hello@jomrivas.com" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-brand text-white font-bold rounded-full hover:shadow-[0_0_20px_rgba(0,102,204,0.5)] transition-all transform hover:-translate-y-1 text-lg">
-                    <i data-lucide="mail" class="w-5 h-5"></i>
-                    Escríbeme un mensaje
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-brand-darker border-t border-white/5 pt-16 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-            <!-- Footer Logo -->
-            <a href="#inicio" class="flex items-center gap-2 mb-8 group" aria-label="Ir al inicio">
-				<div class="transform group-hover:scale-105 transition-transform"><img src="img/logo.png" alt="logo" width="40" height="40" viewBox="0 0 100 100" /></div>
-                <span class="font-heading font-bold text-xl text-white">Mauricio Rivas</span>
-            </a>
-
-            <!-- Social Links (Basado en la imagen) -->
-            <div class="flex gap-4 mb-10">
-                <!-- Website -->
-                <a href="https://www.jomrivas.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-brand-dark rounded-xl border border-white/10 flex items-center justify-center text-brand-gray hover:text-brand-cyan hover:border-brand-cyan transition-colors" aria-label="Website">
-                    <i data-lucide="globe" class="w-5 h-5"></i>
-                </a>
-                <!-- GitHub -->
-                <a href="https://github.com/jomrivas/JOMRivas" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-brand-dark rounded-xl border border-white/10 flex items-center justify-center text-brand-gray hover:text-white hover:border-white transition-colors" aria-label="GitHub">
-                    <i data-lucide="github" class="w-5 h-5"></i>
-                </a>
-                <!-- LinkedIn -->
-                <a href="https://www.linkedin.com/in/jomrivas00/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-brand-dark rounded-xl border border-white/10 flex items-center justify-center text-brand-gray hover:text-[#0a66c2] hover:border-[#0a66c2] transition-colors" aria-label="LinkedIn">
-                    <i data-lucide="linkedin" class="w-5 h-5"></i>
-                </a>
-                <!-- WhatsApp -->
-                <a href="https://wa.me/+50377463701" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-brand-dark rounded-xl border border-white/10 flex items-center justify-center text-brand-gray hover:text-[#25D366] hover:border-[#25D366] transition-colors" aria-label="WhatsApp">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-                    </svg>
-                </a>
-            </div>
-
-            <p class="text-brand-gray text-sm text-center">
-                &copy; <span id="year"></span> Mauricio Rivas. QA Analyst | Graphic Designer. Todos los derechos reservados.
-            </p>
+      <div class="hero-content">
+        <div class="hero-tag reveal">
+          <span class="dot"></span> Disponible para proyectos
         </div>
-    </footer>
 
-    <!-- Scripts -->
-    <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
+        <h1 class="hero-title reveal">
+          <span class="hero-name">Mauricio Rivas</span>
+          <span class="hero-role">QA <em>&amp;</em> Automation<br/>Engineer</span>
+        </h1>
 
-        // Set Current Year in Footer
-        document.getElementById('year').textContent = new Date().getFullYear();
+        <p class="hero-desc reveal">
+          Convirtiendo requisitos en suites de pruebas robustas. Especialista en automatización funcional con Robot Framework, Playwright, Cypress y Appium — garantizando que el software que llega a los usuarios sea impecable.
+        </p>
 
-        // Mobile Menu Toggle
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+        <div class="hero-actions reveal">
+          <a href="#proyectos" class="btn-primary">Ver mi trabajo <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#contacto" class="btn-ghost">Hablemos</a>
+        </div>
 
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
+        <div class="hero-stats reveal">
+          <div class="stat">
+            <span class="stat-num" data-count="5">0</span><span class="stat-unit">+</span>
+            <span class="stat-label">Años en QA</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-count="2">0</span>
+            <span class="stat-label">Países cubiertos</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-count="100">0</span><span class="stat-unit">%</span>
+            <span class="stat-label">Orientado a calidad</span>
+          </div>
+        </div>
+      </div>
 
-        // Close mobile menu when a link is clicked
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                menu.classList.add('hidden');
-            });
-        });
+      <!-- Floating M logo -->
+      <div class="hero-visual reveal">
+        <div class="logo-frame">
 
-        // Navbar blur on scroll
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                navbar.classList.add('shadow-lg', 'bg-brand-darker/95');
-                navbar.classList.remove('bg-brand-darker/90');
-            } else {
-                navbar.classList.remove('shadow-lg', 'bg-brand-darker/95');
-                navbar.classList.add('bg-brand-darker/90');
-            }
-        });
+          <img src="https://jomrivas.com/img/logo_m_2026.png" alt="Mauricio Rivas" class="logo-hero" loading="lazy" />
+            <!-- M shape matching brand -->
+            <path d="M28 172V40L72 100L100 58L128 100L172 40V172" stroke="url(#heroLogoGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 172V40L72 100L100 58L128 100L172 40V172" stroke="url(#heroLogoGrad2)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" transform="translate(4,4)"/>
+            <defs>
+              <linearGradient id="heroLogoGrad" x1="28" y1="40" x2="172" y2="172" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1A6CF6"/>
+                <stop offset="1" stop-color="#00D4E8"/>
+              </linearGradient>
+              <linearGradient id="heroLogoGrad2" x1="28" y1="40" x2="172" y2="172" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00D4E8"/>
+                <stop offset="1" stop-color="#1A6CF6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
 
-        // Intersection Observer for Fade-in Animations
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15
-        };
+          <!-- Orbit rings -->
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
 
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target); // Stop observing once it's visible
-                }
-            });
-        }, observerOptions);
+          <!-- Floating tech badges -->
+          <div class="tech-badge badge-rf">Robot Framework</div>
+          <div class="tech-badge badge-pw">Playwright</div>
+          <div class="tech-badge badge-py">Python</div>
+          <div class="tech-badge badge-ap">Appium</div>
+        </div>
+      </div>
 
-        document.querySelectorAll('.fade-in').forEach(element => {
-            observer.observe(element);
-        });
-    </script>
+      <!-- Scroll indicator -->
+      <div class="scroll-hint">
+        <div class="scroll-wheel"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SOBRE MÍ
+    ═══════════════════════════════════════════ -->
+    <section class="section about" id="sobre-mi">
+      <div class="container">
+
+        <div class="about-grid">
+          <div class="about-image-col reveal">
+            <div class="about-img-wrap">
+              <img src="https://jomrivas.com/img/perfil_2026.jpg" alt="Mauricio Rivas" class="about-img" loading="lazy" />
+              <div class="img-glow"></div>
+              <!-- Corner accents -->
+              <div class="corner corner-tl"></div>
+              <div class="corner corner-br"></div>
+            </div>
+
+            <!-- Social links below photo -->
+            <div class="social-row">
+              <a href="https://github.com/jomrivas/JOMRivas" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/jomrivas00/" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="https://wa.me/+50377463701" class="social-link" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              </a>
+              <a href="mailto:hello@jomrivas.com" class="social-link" aria-label="Email">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="about-text-col">
+            <div class="section-eyebrow reveal">Sobre mí</div>
+            <h2 class="section-title reveal">Donde la calidad<br/>se vuelve <span class="gradient-text">código</span></h2>
+
+            <p class="about-lead reveal">
+              Soy Ingeniero de Automatización Funcional con más de 5 años construyendo frameworks de prueba que detectan errores antes de que lleguen a producción.
+            </p>
+
+            <p class="about-body reveal">
+              Mi camino comenzó en diseño gráfico y UX/UI, lo que me dio una perspectiva única: entiendo el producto desde la experiencia del usuario final, no solo desde los logs. Hoy trabajo en <strong>Almacenes Siman</strong> (Alsicorp) desarrollando suites de automatización para el proyecto OmniPay en El Salvador y Guatemala, con un stack centrado en Robot Framework, Playwright y Appium.
+            </p>
+
+            <p class="about-body reveal">
+              Me motiva la intersección entre precisión técnica y criterio visual — hacer que los sistemas funcionen bien <em>y</em> que la gente que los usa tenga una buena experiencia.
+            </p>
+
+            <div class="about-chips reveal">
+              <span class="chip">Robot Framework</span>
+              <span class="chip">Playwright</span>
+              <span class="chip">Appium</span>
+              <span class="chip">Python</span>
+              <span class="chip">CI/CD</span>
+              <span class="chip">Agile / Scrum</span>
+            </div>
+
+            <a href="#experiencia" class="btn-primary reveal" style="width:fit-content; margin-top:2rem;">
+              Ver trayectoria <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         HABILIDADES — BENTO GRID
+    ═══════════════════════════════════════════ -->
+    <section class="section skills" id="habilidades">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Stack técnico</div>
+          <h2 class="section-title">Habilidades &<br/><span class="gradient-text">Tecnologías</span></h2>
+        </div>
+
+        <div class="bento-grid reveal">
+
+          <!-- Bento cell: QA Automation — large -->
+          <div class="bento-cell bento-large bento-accent">
+            <div class="bento-icon">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <path d="M6 28l8-16 4 8 4-6 8 14" stroke="#00D4E8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="18" cy="10" r="3" stroke="#1A6CF6" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">QA & Automatización</h3>
+            <div class="skill-list">
+              <div class="skill-item">
+                <span>Robot Framework</span>
+                <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+              </div>
+              <div class="skill-item">
+                <span>Playwright</span>
+                <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+              </div>
+              <div class="skill-item">
+                <span>Appium</span>
+                <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+              </div>
+              <div class="skill-item">
+                <span>Selenium</span>
+                <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+              </div>
+              <div class="skill-item">
+                <span>Cypress</span>
+                <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento: Lenguajes -->
+          <div class="bento-cell">
+            <div class="bento-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M8 10l-4 6 4 6M24 10l4 6-4 6M19 8l-6 16" stroke="#1A6CF6" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Lenguajes</h3>
+            <div class="lang-grid">
+              <span class="lang-tag">Python</span>
+              <span class="lang-tag">JavaScript</span>
+              <span class="lang-tag">TypeScript</span>
+              <span class="lang-tag">Java</span>
+              <span class="lang-tag">C#</span>
+              <span class="lang-tag">HTML5/CSS3</span>
+            </div>
+          </div>
+
+          <!-- Bento: Tools — tall -->
+          <div class="bento-cell bento-tall">
+            <div class="bento-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="5" stroke="#00D4E8" stroke-width="2"/>
+                <path d="M16 3v4M16 25v4M3 16h4M25 16h4M7.05 7.05l2.83 2.83M22.12 22.12l2.83 2.83M7.05 24.95l2.83-2.83M22.12 9.88l2.83-2.83" stroke="#00D4E8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Herramientas</h3>
+            <ul class="bento-list">
+              <li>Git & GitHub</li>
+              <li>GitHub Actions (CI/CD)</li>
+              <li>Jira & Xray</li>
+              <li>Postman / API Testing</li>
+              <li>SQL & Bases de datos</li>
+              <li>VS Code / PyCharm</li>
+              <li>Docker (básico)</li>
+            </ul>
+          </div>
+
+          <!-- Bento: Diseño -->
+          <div class="bento-cell">
+            <div class="bento-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="4" width="10" height="10" rx="2" stroke="#1A6CF6" stroke-width="2"/>
+                <rect x="18" y="4" width="10" height="10" rx="2" stroke="#00D4E8" stroke-width="2"/>
+                <rect x="4" y="18" width="10" height="10" rx="2" stroke="#00D4E8" stroke-width="2"/>
+                <rect x="18" y="18" width="10" height="10" rx="2" stroke="#1A6CF6" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Diseño UI/UX</h3>
+            <div class="lang-grid">
+              <span class="lang-tag">Figma</span>
+              <span class="lang-tag">Adobe XD</span>
+              <span class="lang-tag">Branding</span>
+              <span class="lang-tag">UI Design</span>
+            </div>
+          </div>
+
+          <!-- Bento: Metodologías -->
+          <div class="bento-cell bento-wide">
+            <div class="bento-icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M4 8h24M4 16h16M4 24h20" stroke="#1A6CF6" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Metodologías & Procesos</h3>
+            <div class="method-row">
+              <div class="method-item"><span class="method-dot"></span>Scrum / Agile</div>
+              <div class="method-item"><span class="method-dot"></span>BDD / Gherkin</div>
+              <div class="method-item"><span class="method-dot"></span>TDD</div>
+              <div class="method-item"><span class="method-dot"></span>Pruebas E2E</div>
+              <div class="method-item"><span class="method-dot"></span>Pruebas de regresión</div>
+              <div class="method-item"><span class="method-dot"></span>Pruebas móviles</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         EXPERIENCIA
+    ═══════════════════════════════════════════ -->
+    <section class="section experience" id="experiencia">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Trayectoria</div>
+          <h2 class="section-title">Experiencia<br/><span class="gradient-text">Profesional</span></h2>
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker">
+              <div class="marker-dot current"></div>
+              <div class="marker-line"></div>
+            </div>
+            <div class="timeline-card">
+              <div class="tl-head">
+                <div>
+                  <span class="tl-period current-badge">Julio 2024 — Presente</span>
+                  <h3 class="tl-role">Ingeniero de Automatización Funcional</h3>
+                  <p class="tl-company">Almacenes Siman · Alsicorp — El Salvador</p>
+                </div>
+                <div class="tl-tags">
+                  <span class="tl-tag">Robot Framework</span>
+                  <span class="tl-tag">Playwright</span>
+                  <span class="tl-tag">Appium</span>
+                </div>
+              </div>
+              <p class="tl-desc">
+                Diseño, desarrollo y mantenimiento de suites de prueba automatizadas para el proyecto OmniPay (plataforma de pagos omnicanal en El Salvador y Guatemala). Automatización de flujos críticos web y mobile con Robot Framework, Playwright y Appium. Colaboración cross-funcional con equipos en 5 países de Centroamérica.
+              </p>
+              <ul class="tl-bullets">
+                <li>Framework de automatización E2E para 7 métodos de pago y 2 roles de usuario</li>
+                <li>Pipeline CI/CD integrado con GitHub Actions para ejecución automática</li>
+                <li>Generación de casos de prueba asistida por IA (Proyecto Atlas, iniciativa propia)</li>
+                <li>Stack 75% automatización / 25% desarrollo web interno</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker">
+              <div class="marker-dot"></div>
+              <div class="marker-line"></div>
+            </div>
+            <div class="timeline-card">
+              <div class="tl-head">
+                <div>
+                  <span class="tl-period">Noviembre 2023 — Marzo 2024</span>
+                  <h3 class="tl-role">Analista QA Senior</h3>
+                  <p class="tl-company">Grupo Unicomer · Visible Outsource</p>
+                </div>
+                <div class="tl-tags">
+                  <span class="tl-tag">QA Strategy</span>
+                  <span class="tl-tag">Test Design</span>
+                </div>
+              </div>
+              <p class="tl-desc">
+                Liderazgo en implementación de estrategias de aseguramiento de calidad. Diseño de casos de prueba y ejecución de pruebas manuales y automatizadas. Colaboración con equipos multidisciplinarios para garantizar entregas de software de alta calidad.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker">
+              <div class="marker-dot"></div>
+              <div class="marker-line"></div>
+            </div>
+            <div class="timeline-card">
+              <div class="tl-head">
+                <div>
+                  <span class="tl-period">Septiembre 2019 — Noviembre 2023</span>
+                  <h3 class="tl-role">Analista QA</h3>
+                  <p class="tl-company">TIGO El Salvador · OE System</p>
+                </div>
+                <div class="tl-tags">
+                  <span class="tl-tag">Mobile QA</span>
+                  <span class="tl-tag">Web QA</span>
+                  <span class="tl-tag">Automatización</span>
+                </div>
+              </div>
+              <p class="tl-desc">
+                Diseño y ejecución de casos de prueba manuales y automatizados para aplicaciones móviles y web. Más de 4 años garantizando la calidad del software en una de las telecomunicaciones más grandes de Centroamérica.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker">
+              <div class="marker-dot"></div>
+            </div>
+            <div class="timeline-card">
+              <div class="tl-head">
+                <div>
+                  <span class="tl-period">Octubre 2016 — Julio 2019</span>
+                  <h3 class="tl-role">UX/UI Designer · Support QA</h3>
+                  <p class="tl-company">PAiC Business Development</p>
+                </div>
+                <div class="tl-tags">
+                  <span class="tl-tag">UI/UX</span>
+                  <span class="tl-tag">Branding</span>
+                  <span class="tl-tag">QA Support</span>
+                </div>
+              </div>
+              <p class="tl-desc">
+                Diseño de interfaces y experiencia de usuario, material gráfico corporativo y soporte técnico QA. Esta base en diseño define mi enfoque único en QA: pruebo pensando en el usuario final, no solo en los requisitos técnicos.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Education strip -->
+        <div class="edu-strip reveal">
+          <div class="edu-header">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Formación
+          </div>
+          <div class="edu-cards">
+            <div class="edu-card">
+              <span class="edu-year">2022–Presente</span>
+              <strong>Ingeniería en Sistemas y Computación</strong>
+              <span>Universidad Tecnológica · El Salvador</span>
+            </div>
+            <div class="edu-card">
+              <span class="edu-year">2010–2011</span>
+              <strong>Licenciatura en Diseño Gráfico</strong>
+              <span>Universidad Tecnológica · El Salvador</span>
+            </div>
+            <div class="edu-card">
+              <span class="edu-year">2023–2025</span>
+              <strong>Desarrollo con IA</strong>
+              <span>BIG SCHOOL / MoureDev.Pro</span>
+            </div>
+            <div class="edu-card">
+              <span class="edu-year">2024</span>
+              <strong>Diplomados & Certificaciones</strong>
+              <span>ESIT · CONAMYPE · Certiprof · QA, IA, e-Commerce</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PROYECTOS
+    ═══════════════════════════════════════════ -->
+    <section class="section projects" id="proyectos">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Portafolio</div>
+          <h2 class="section-title">Proyectos<br/><span class="gradient-text">Destacados</span></h2>
+        </div>
+
+        <div class="projects-grid">
+
+          <div class="project-card card-featured reveal">
+            <div class="project-tag">Iniciativa propia · En desarrollo</div>
+            <h3 class="project-title">Proyecto Atlas</h3>
+            <p class="project-sub">AI-Powered Test Case Generator</p>
+            <p class="project-desc">
+              Agente de IA que automatiza la generación de casos de prueba manuales a partir de historias de usuario en Jira. Flujo completo: extracción de Jira → procesamiento LLM → generación en Markdown → conversión CSV → importación en Xray. Meta: reducción del 70% en tiempo de diseño de pruebas.
+            </p>
+            <div class="project-tech">
+              <span>Python</span><span>Claude API</span><span>Jira MCP</span><span>Robot Framework</span><span>Xray</span>
+            </div>
+            <div class="project-meta">
+              <span class="project-status status-wip">● En desarrollo</span>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-tag">OmniPay · Siman</div>
+            <h3 class="project-title">Ecosistema de Automatización OmniPay</h3>
+            <p class="project-sub">E2E Automation Framework | POS/Tablet</p>
+            <p class="project-desc">
+              Suite de pruebas automatizadas E2E para plataforma de pagos omnicanal operando en El Salvador y Guatemala. Cubre 7 métodos de pago, integración con 6 sistemas externos y flujos para 2 roles de usuario con diferencias fiscales por país.
+            </p>
+            <div class="project-tech">
+              <span>Robot Framework</span><span>Playwright</span><span>Appium</span><span>Python</span><span>GIT</span>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-tag">Proyecto personal · En desarrollo</div>
+            <h3 class="project-title">Sistema FEL SV</h3>
+            <p class="project-sub">Facturación Electrónica El Salvador</p>
+            <p class="project-desc">
+              Sistema personalizado de gestión de Facturación Electrónica (DTE). Interfaz accesible, automatización de procesos y gestión segura de base de datos. Desarrollado con amor para un uso muy específico.
+            </p>
+            <div class="project-tech">
+              <span>C# / .NET</span><span>SQL</span><span>UI/UX</span>
+            </div>
+            <div class="project-meta">
+              <span class="project-status status-wip">● En desarrollo</span>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-tag">QA Tooling · Siman</div>
+            <h3 class="project-title">OmniQ (QA Copilot)</h3>
+            <p class="project-sub">AI-Powered QA Assistant</p>
+            <p class="project-desc">
+              Agente autonomo personalizado para OmniPay. Desarrollo e implementación de un Agente de IA capaz de orquestar el ciclo de vida de las pruebas para el ecosistema Omnipay, bajo un modelo Human-in-the-Loop (aprobación humana requerida para ejecución final)
+            </p>
+            <div class="project-tech">
+              <span>Gherkin / BDD</span><span>Jira</span><span>Python</span><span>Claude API</span><span>Gemini API</span><span>OpenAI API</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         VOLUNTARIADO ASES
+    ═══════════════════════════════════════════ -->
+    <section class="section volunteering" id="voluntariado">
+      <div class="container">
+
+        <div class="volunteer-wrap reveal">
+          <div class="volunteer-content">
+            <div class="section-eyebrow">Más allá del código</div>
+            <h2 class="section-title">Voluntariado<br/><span class="gradient-text">Scout</span></h2>
+
+            <p class="volunteer-lead">
+              Soy miembro activo del <strong>Grupo Scout No. 1 — Los Intrépidos</strong>, con sede en la Escuela Americana, San Salvador, perteneciente a la <strong>Asociación de Scouts de El Salvador (ASES)</strong>.
+            </p>
+
+            <p class="volunteer-body">
+              El movimiento Scout me ha formado en formas que ningún curso técnico puede replicar. Liderar una patrulla, planificar campamentos, resolver problemas en el campo — estas experiencias moldean el tipo de profesional que soy: alguien que no se paraliza ante lo imprevisto.
+            </p>
+
+            <div class="scout-values">
+              <div class="scout-value reveal">
+                <div class="sv-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <div>
+                  <strong>Liderazgo</strong>
+                  <p>Formación de jóvenes, gestión de equipos en campo y toma de decisiones bajo presión.</p>
+                </div>
+              </div>
+              <div class="scout-value reveal">
+                <div class="sv-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A6CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div>
+                  <strong>Valores sólidos</strong>
+                  <p>Honestidad, servicio a la comunidad y responsabilidad aplicados en cada proyecto.</p>
+                </div>
+              </div>
+              <div class="scout-value reveal">
+                <div class="sv-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                </div>
+                <div>
+                  <strong>Resiliencia</strong>
+                  <p>Capacidad de adaptación y resolución de problemas en situaciones cambiantes e inciertas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="volunteer-visual reveal">
+            <div class="scout-badge-wrap">
+              <div>
+                <!-- Scout Icon conceptualization -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 24 24" fill="none" stroke="#00D4E8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" data-lucide="tent" aria-hidden="true" class="lucide lucide-tent w-96 h-96 text-white transform translate-x-1/4">
+                  <path d="M3.5 21 14 3"></path>
+                  <path d="M20.5 21 10 3"></path>
+                  <path d="M15.5 21 12 15l-3.5 6"></path>
+                  <path d="M2 21h20"></path>
+                </svg>
+              </div>
+              <div class="scout-label">
+                <span>ASES</span>
+                <small>Grupo No.1 · Los Intrépidos</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONTACTO
+    ═══════════════════════════════════════════ -->
+    <section class="section contact" id="contacto">
+      <div class="container">
+        <div class="contact-inner reveal">
+          <div class="section-eyebrow" style="text-align:center">¿Tienes un proyecto?</div>
+          <h2 class="section-title" style="text-align:center">Hablemos<br/><span class="gradient-text">de calidad</span></h2>
+          <p class="contact-sub">
+            Ya sea para automatización, consultoría QA, desarrollo web o simplemente para conectar — mi bandeja está abierta.
+          </p>
+
+          <a href="mailto:hello@jomrivas.com" class="contact-cta">
+            <span>hello@jomrivas.com</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+
+          <div class="contact-links">
+            <a href="https://github.com/jomrivas/JOMRivas" target="_blank" rel="noopener" class="clink">GitHub</a>
+            <a href="https://www.linkedin.com/in/jomrivas00/" target="_blank" rel="noopener" class="clink">LinkedIn</a>
+            <a href="https://wa.me/+50377463701" target="_blank" rel="noopener" class="clink">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#inicio" class="footer-logo">
+          <img src="https://jomrivas.com/img/logo_m_2026.png" alt="Mauricio Rivas" class="logo-nav" loading="lazy" />
+          <span>jomrivas.com</span>
+        </a>
+        <p class="footer-copy">© <span id="footerYear"></span> Mauricio Rivas · QA Analyst & Automation Engineer · El Salvador</p>
+        <a href="#inicio" class="back-top" aria-label="Volver arriba">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 16V4M4 10l6-6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

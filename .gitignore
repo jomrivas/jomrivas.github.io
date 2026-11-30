@@ -1,0 +1,11 @@
+# Capturas y snapshots del navegador de pruebas (Playwright MCP)
+.playwright-mcp/
+
+# Paquetes y kits descargados
+*.zip
+
+# Notas de trabajo locales (no se publican)
+.claude/
+docs/
+CLAUDE.md
+PROMPT-CLAUDE-CODE.md

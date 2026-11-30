@@ -5,6 +5,8 @@
 (function () {
   'use strict';
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // ── Scroll Progress ─────────────────────────
   const progressBar = document.getElementById('scrollProgress');
   function updateScrollProgress() {
@@ -29,27 +31,29 @@
   const cursorTrail = document.getElementById('cursorTrail');
   let mouseX = -100, mouseY = -100;
 
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    cursor.style.left = mouseX + 'px';
-    cursor.style.top  = mouseY + 'px';
-    setTimeout(() => {
-      cursorTrail.style.left = mouseX + 'px';
-      cursorTrail.style.top  = mouseY + 'px';
-    }, 80);
-  });
+  if (!reduceMotion) {
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top  = mouseY + 'px';
+      setTimeout(() => {
+        cursorTrail.style.left = mouseX + 'px';
+        cursorTrail.style.top  = mouseY + 'px';
+      }, 80);
+    });
 
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
-      cursorTrail.style.transform = 'translate(-50%,-50%) scale(1.5)';
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+        cursorTrail.style.transform = 'translate(-50%,-50%) scale(1.5)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+        cursorTrail.style.transform = 'translate(-50%,-50%) scale(1)';
+      });
     });
-    el.addEventListener('mouseleave', () => {
-      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
-      cursorTrail.style.transform = 'translate(-50%,-50%) scale(1)';
-    });
-  });
+  }
 
   // ── Mobile menu ─────────────────────────────
   const burger     = document.getElementById('navBurger');
@@ -122,7 +126,13 @@
     });
   }, { threshold: 0.5 });
 
-  document.querySelectorAll('.stat-num[data-count]').forEach(el => statsObserver.observe(el));
+  // El HTML ya trae la cifra real (sin JS / reduced-motion se queda así)
+  if (!reduceMotion) {
+    document.querySelectorAll('.stat-num[data-count]').forEach(el => {
+      el.textContent = '0';
+      statsObserver.observe(el);
+    });
+  }
 
   // ── Skill bars ──────────────────────────────
   const skillObserver = new IntersectionObserver((entries) => {
@@ -194,17 +204,5 @@
   // ── Init ────────────────────────────────────
   updateNav();
   updateScrollProgress();
-
-  // Hero logo path animation on load
-  const heroPath = document.querySelector('.logo-hero path');
-  if (heroPath) {
-    const length = heroPath.getTotalLength ? heroPath.getTotalLength() : 600;
-    heroPath.style.strokeDasharray  = length;
-    heroPath.style.strokeDashoffset = length;
-    heroPath.style.transition = 'stroke-dashoffset 2s cubic-bezier(0.4,0,0.2,1) 0.3s';
-    requestAnimationFrame(() => {
-      heroPath.style.strokeDashoffset = 0;
-    });
-  }
 
 })();

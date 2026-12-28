@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=2026-11" />
+  <link rel="stylesheet" href="css/style.css?v=2026-12" />
 </head>
 <body>
 
@@ -504,44 +504,33 @@
         <div class="projects-grid">
 
           <div class="project-card card-featured reveal">
-            <div class="project-tag">Iniciativa propia · En desarrollo</div>
+            <div class="project-tag">Iniciativa propia</div>
             <h3 class="project-title">Proyecto Atlas</h3>
             <p class="project-sub">AI-Powered Test Case Generator</p>
             <p class="project-desc">
-              Agente de IA que automatiza la generación de casos de prueba manuales a partir de historias de usuario en Jira. Flujo completo: extracción de Jira → procesamiento LLM → generación en Markdown → conversión CSV → importación en Xray. Meta: reducción del 70% en tiempo de diseño de pruebas.
+              Agente de IA que genera casos de prueba manuales a partir de historias de usuario en Jira, con revisión QA en SharePoint antes de importarlos a Xray. Combina una skill base agnóstica de dominio con extensiones por dominio, reconoce entradas BDD/Gherkin y mantiene la trazabilidad Test Plan ↔ Test Case ↔ historia de usuario. PoC validado con historias de usuario reales. Meta: reducción del 70% en tiempo de diseño de pruebas.
             </p>
             <div class="project-tech">
-              <span>Python</span><span>Claude API</span><span>Jira MCP</span><span>Robot Framework</span><span>Xray</span>
+              <span>Python</span><span>Claude</span><span>Atlassian MCP</span><span>Microsoft 365 MCP</span><span>Jira</span><span>Xray</span>
             </div>
             <div class="project-meta">
-              <span class="project-status status-wip">● En desarrollo</span>
+              <span class="project-status status-done">● Concluido</span>
             </div>
           </div>
 
+          <!-- PENDIENTE (PLAN c3): datos de OmniPay cambiaron tras el refactor. Actualizar antes de publicar. -->
           <div class="project-card reveal">
             <div class="project-tag">OmniPay · Siman</div>
             <h3 class="project-title">Ecosistema de Automatización OmniPay</h3>
-            <p class="project-sub">E2E Automation Framework | POS/Tablet</p>
+            <p class="project-sub">E2E Automation Framework · POS / Tablet</p>
             <p class="project-desc">
-              Suite de pruebas automatizadas E2E para plataforma de pagos omnicanal operando en El Salvador y Guatemala. Cubre 7 métodos de pago, integración con 6 sistemas externos y flujos para 2 roles de usuario con diferencias fiscales por país.
+              Suite E2E para una plataforma de pagos omnicanal en El Salvador y Guatemala: 9 formas de pago, 8 integraciones y 2 roles de usuario. Cubre Xstore POS (Windows) y Xstore Mobile (Android), datos de prueba multi-franquicia y multi-tienda, lectura de montos por OCR para pagos parciales, un dashboard de ejecuciones y los flujos fiscales de cada país (SV: USD, IVA 13%, DTE · GT: GTQ, IVA 12%).
             </p>
             <div class="project-tech">
-              <span>Robot Framework</span><span>Playwright</span><span>Appium</span><span>Python</span><span>GIT</span>
-            </div>
-          </div>
-
-          <div class="project-card reveal">
-            <div class="project-tag">Proyecto personal · En desarrollo</div>
-            <h3 class="project-title">Sistema FEL SV</h3>
-            <p class="project-sub">Facturación Electrónica El Salvador</p>
-            <p class="project-desc">
-              Sistema personalizado de gestión de Facturación Electrónica (DTE). Interfaz accesible, automatización de procesos y gestión segura de base de datos. Desarrollado con amor para un uso muy específico.
-            </p>
-            <div class="project-tech">
-              <span>C# / .NET</span><span>SQL</span><span>UI/UX</span>
+              <span>Robot Framework</span><span>Appium</span><span>WinAppDriver</span><span>Tesseract OCR</span><span>Python</span><span>Git</span>
             </div>
             <div class="project-meta">
-              <span class="project-status status-wip">● En desarrollo</span>
+              <span class="project-status status-active">● Activo</span>
             </div>
           </div>
 
@@ -550,10 +539,51 @@
             <h3 class="project-title">OmniQ (QA Copilot)</h3>
             <p class="project-sub">AI-Powered QA Assistant</p>
             <p class="project-desc">
-              Agente autonomo personalizado para OmniPay. Desarrollo e implementación de un Agente de IA capaz de orquestar el ciclo de vida de las pruebas para el ecosistema Omnipay, bajo un modelo Human-in-the-Loop (aprobación humana requerida para ejecución final)
+              Copiloto de QA con IA para el ecosistema OmniPay, con Human-in-the-Loop por diseño: ninguna ejecución final sin aprobación humana. Pipeline Jira → LLM → Quality Gate (7 criterios, score 0–100) → Xray; motor multi-LLM con fallback (Claude → Gemini → OpenAI); plugin para Claude con perfiles por plataforma (Android, Windows, Web, API, iOS) y servidor MCP propio para leer adjuntos de Jira. PoC aprobado por liderazgo técnico.
             </p>
             <div class="project-tech">
-              <span>Gherkin / BDD</span><span>Jira</span><span>Python</span><span>Claude API</span><span>Gemini API</span><span>OpenAI API</span>
+              <span>Python</span><span>LangChain</span><span>Streamlit</span><span>FastMCP</span><span>Claude</span><span>Gemini</span><span>OpenAI</span><span>Robot Framework</span><span>Jira</span><span>Xray</span>
+            </div>
+            <div class="project-meta">
+              <span class="project-status status-done">● Concluido</span>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-tag">Comunidad · Grupo Scout No. 1</div>
+            <h3 class="project-title">Plataforma de inscripciones GS1</h3>
+            <p class="project-sub">Web Platform · Inscripción anual digital</p>
+            <p class="project-desc">
+              Digitaliza la inscripción anual del Grupo Scout No. 1 “Los Intrépidos”, que antes se hacía en papel. Fichas digitales de voluntarios y beneficiarios con firma manuscrita, confirmación automática por correo, panel administrativo con filtros por año, rama y estado, y exportación a CSV, Excel, PDF y respaldo SQL. Pensada para operar en free tier por su uso estacional.
+            </p>
+            <div class="project-tech">
+              <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Resend</span><span>Vercel</span>
+            </div>
+            <div class="project-meta">
+              <span class="project-status status-active">● Activo · en producción</span>
+              <div class="project-links">
+                <a href="https://web-platform-inscripcionesg1.vercel.app/" class="project-link" target="_blank" rel="noopener">Ver sitio ↗<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+                <a href="https://github.com/jomrivas/web-platform-inscripcionesg1" class="project-link" target="_blank" rel="noopener">Código ↗<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-tag">Comunidad · Clan Maya G1</div>
+            <h3 class="project-title">Calendario de asistencia Clan Maya G1</h3>
+            <p class="project-sub">Web App · Asistencia sabatina</p>
+            <p class="project-desc">
+              App de control de asistencia sabatina para los Rovers del Clan Maya G1: corte semanal configurable, calendario de feriados, reportes con filtros y gráficos, y exportación a Excel; cada rover descarga su propio historial. Las reglas de negocio y los permisos viven en políticas RLS y triggers, validados con 17 casos de prueba, y los cálculos de reportes tienen tests unitarios.
+            </p>
+            <div class="project-tech">
+              <span>React</span><span>TanStack Start</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Vitest</span><span>Vercel</span>
+            </div>
+            <div class="project-meta">
+              <span class="project-status status-active">● Activo</span>
+              <div class="project-links">
+                <a href="https://calendar-clanmaya-g1.vercel.app/login" class="project-link" target="_blank" rel="noopener">Ver app ↗<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+                <a href="https://github.com/jomrivas/calendar-clan-maya-g1" class="project-link" target="_blank" rel="noopener">Código ↗<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+              </div>
             </div>
           </div>
 
@@ -679,6 +709,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=2026-11"></script>
+  <script src="js/main.js?v=2026-12"></script>
 </body>
 </html>

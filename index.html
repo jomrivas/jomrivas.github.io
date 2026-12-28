@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=2026-12" />
+  <link rel="stylesheet" href="css/style.css?v=2026-12-28" />
 </head>
 <body>
 
@@ -379,7 +379,7 @@
                 Diseño, desarrollo y mantenimiento de suites de prueba automatizadas para el proyecto OmniPay (plataforma de pagos omnicanal en El Salvador y Guatemala). Automatización de flujos críticos en POS Windows y tablet Android con Robot Framework, Appium y WinAppDriver. Colaboración cross-funcional con equipos en 5 países de Centroamérica.
               </p>
               <ul class="tl-bullets">
-                <li>Framework de automatización E2E para 9 formas de pago, 8 integraciones y 2 roles de usuario</li>
+                <li>Reconstrucción del framework de regresión E2E: arquitectura data-driven, 118 casos en 4 suites, recuperación automática y dashboard multi-terminal</li>
                 <li>Generación de casos de prueba asistida por IA (Proyecto Atlas, iniciativa propia)</li>
                 <li>Stack 75% automatización / 25% desarrollo web interno</li>
               </ul>
@@ -501,9 +501,29 @@
           <h2 class="section-title">Proyectos<br/><span class="gradient-text">Destacados</span></h2>
         </div>
 
+        <!-- Filtros: mejora progresiva. Sin JS la barra queda oculta y se ven todas las tarjetas. -->
+        <div class="project-filters reveal" id="projectFilters" hidden>
+          <div class="filter-group" role="group" aria-labelledby="filterCatLabel">
+            <span class="filter-label" id="filterCatLabel">Categoría</span>
+            <button type="button" class="filter-btn" data-filter="category" data-value="all" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-btn" data-filter="category" data-value="qa" aria-pressed="false">QA &amp; Automatización</button>
+            <button type="button" class="filter-btn" data-filter="category" data-value="ia" aria-pressed="false">IA aplicada</button>
+            <button type="button" class="filter-btn" data-filter="category" data-value="web" aria-pressed="false">Diseño &amp; Web</button>
+            <button type="button" class="filter-btn" data-filter="category" data-value="comunidad" aria-pressed="false">Comunidad</button>
+          </div>
+          <div class="filter-group" role="group" aria-labelledby="filterStatusLabel">
+            <span class="filter-label" id="filterStatusLabel">Estado</span>
+            <button type="button" class="filter-btn" data-filter="status" data-value="all" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-btn" data-filter="status" data-value="active" aria-pressed="false">Activo</button>
+            <button type="button" class="filter-btn" data-filter="status" data-value="wip" aria-pressed="false">En desarrollo</button>
+            <button type="button" class="filter-btn" data-filter="status" data-value="done" aria-pressed="false">Concluido</button>
+          </div>
+          <p class="filter-count" id="projectCount" aria-live="polite"></p>
+        </div>
+
         <div class="projects-grid">
 
-          <div class="project-card card-featured reveal">
+          <div class="project-card card-featured reveal" data-category="qa ia" data-status="done">
             <div class="project-tag">Iniciativa propia</div>
             <h3 class="project-title">Proyecto Atlas</h3>
             <p class="project-sub">AI-Powered Test Case Generator</p>
@@ -518,23 +538,22 @@
             </div>
           </div>
 
-          <!-- PENDIENTE (PLAN c3): datos de OmniPay cambiaron tras el refactor. Actualizar antes de publicar. -->
-          <div class="project-card reveal">
+          <div class="project-card reveal" data-category="qa" data-status="active">
             <div class="project-tag">OmniPay · Siman</div>
             <h3 class="project-title">Ecosistema de Automatización OmniPay</h3>
-            <p class="project-sub">E2E Automation Framework · POS / Tablet</p>
+            <p class="project-sub">E2E Regression Framework · Xstore POS</p>
             <p class="project-desc">
-              Suite E2E para una plataforma de pagos omnicanal en El Salvador y Guatemala: 9 formas de pago, 8 integraciones y 2 roles de usuario. Cubre Xstore POS (Windows) y Xstore Mobile (Android), datos de prueba multi-franquicia y multi-tienda, lectura de montos por OCR para pagos parciales, un dashboard de ejecuciones y los flujos fiscales de cada país (SV: USD, IVA 13%, DTE · GT: GTQ, IVA 12%).
+              Reconstrucción desde la base del framework de regresión E2E de una plataforma de pagos omnicanal en retail. Pasó de scripts con datos embebidos a una arquitectura data-driven: habilitar otra tienda es agregar una entrada de configuración, sin tocar un solo caso. 118 ventas de extremo a extremo en 4 suites regresivas, incluida una de degradación controlada que certifica el rechazo correcto cuando un servicio de pagos está caído. Etiquetas para componer corridas y ligar cada fallo a su defecto, guard de versión, recuperación automática tras fallos y un centinela que lee el log del POS enmascarando datos de tarjeta. Un dashboard local consolida las corridas de varias terminales y exporta la evidencia por transacción.
             </p>
             <div class="project-tech">
-              <span>Robot Framework</span><span>Appium</span><span>WinAppDriver</span><span>Tesseract OCR</span><span>Python</span><span>Git</span>
+              <span>Robot Framework</span><span>Python</span><span>WinAppDriver</span><span>Appium</span><span>Tesseract OCR</span><span>PowerShell</span><span>robotframework-dashboard</span><span>Git</span>
             </div>
             <div class="project-meta">
               <span class="project-status status-active">● Activo</span>
             </div>
           </div>
 
-          <div class="project-card reveal">
+          <div class="project-card reveal" data-category="qa ia" data-status="done">
             <div class="project-tag">QA Tooling · Siman</div>
             <h3 class="project-title">OmniQ (QA Copilot)</h3>
             <p class="project-sub">AI-Powered QA Assistant</p>
@@ -549,7 +568,26 @@
             </div>
           </div>
 
-          <div class="project-card reveal">
+          <div class="project-card reveal" data-category="web" data-status="done">
+            <div class="project-tag">Diseño &amp; Web · Despacho contable</div>
+            <h3 class="project-title">Galdámez &amp; Aparicio</h3>
+            <p class="project-sub">Landing Page · Rediseño 2026</p>
+            <p class="project-desc">
+              Rediseño de la landing de un despacho de contabilidad, auditoría y capacitaciones, fiel al brandbook de la firma. Responsive en desktop, tablet y móvil, con estructura semántica para SEO, criterios de accesibilidad WCAG 2.1 (focus visible, movimiento reducido) y formulario de contacto con validación. Hecho en HTML, CSS y JavaScript vanilla, sin dependencias externas.
+            </p>
+            <div class="project-tech">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>WCAG 2.1</span><span>SEO</span>
+            </div>
+            <div class="project-meta">
+              <span class="project-status status-done">● Concluido</span>
+              <div class="project-links">
+                <a href="https://galdamezyaparicio.jomrivas.com/" class="project-link" target="_blank" rel="noopener">Ver sitio ↗<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+                <a href="https://github.com/jomrivas/galdamezyaparicio" class="project-link" target="_blank" rel="noopener">Código ↗<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card reveal" data-category="comunidad web" data-status="active">
             <div class="project-tag">Comunidad · Grupo Scout No. 1</div>
             <h3 class="project-title">Plataforma de inscripciones GS1</h3>
             <p class="project-sub">Web Platform · Inscripción anual digital</p>
@@ -568,7 +606,25 @@
             </div>
           </div>
 
-          <div class="project-card reveal">
+          <div class="project-card reveal" data-category="comunidad web" data-status="done">
+            <div class="project-tag">Comunidad · Clan Maya G1</div>
+            <h3 class="project-title">Identidad de marca Clan Maya G1</h3>
+            <p class="project-sub">Branding · Manual de marca · Sitio oficial</p>
+            <p class="project-desc">
+              Rediseño del logotipo y de la identidad visual de la rama Rover del Grupo Scout No. 1 “Los Intrépidos”, inspirados en la herencia maya y en los valores del clan: servicio, hermandad, autonomía y superación. Incluye el manual de marca que norma su uso y la aplicación de la identidad en el sitio oficial, con tipografía Poppins + Lato. Hoy es la identidad oficial del clan.
+            </p>
+            <div class="project-tech">
+              <span>Logotipo</span><span>Identidad visual</span><span>Manual de marca</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Netlify</span>
+            </div>
+            <div class="project-meta">
+              <span class="project-status status-done">● Concluido · en uso oficial</span>
+              <div class="project-links">
+                <a href="https://clan-maya-g1.netlify.app/" class="project-link" target="_blank" rel="noopener">Ver sitio ↗<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card reveal" data-category="comunidad web" data-status="active">
             <div class="project-tag">Comunidad · Clan Maya G1</div>
             <h3 class="project-title">Calendario de asistencia Clan Maya G1</h3>
             <p class="project-sub">Web App · Asistencia sabatina</p>
@@ -709,6 +765,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=2026-12"></script>
+  <script src="js/main.js?v=2026-12-28"></script>
 </body>
 </html>

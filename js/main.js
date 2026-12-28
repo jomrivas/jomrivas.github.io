@@ -101,6 +101,60 @@
 
   reveals.forEach(el => revealObserver.observe(el));
 
+  // ── Filtros de proyectos ────────────────────
+  // Mejora progresiva: sin JS la barra sigue oculta y se ven todas las tarjetas.
+  const filterBar = document.getElementById('projectFilters');
+  if (filterBar) {
+    const cards = Array.from(document.querySelectorAll('.projects-grid .project-card'));
+    const buttons = Array.from(filterBar.querySelectorAll('.filter-btn'));
+    const countEl = document.getElementById('projectCount');
+    const active = { category: 'all', status: 'all' };
+
+    const matches = (card, key, value) => {
+      if (value === 'all') return true;
+      const raw = key === 'category' ? card.dataset.category : card.dataset.status;
+      return (raw || '').split(/\s+/).includes(value);
+    };
+
+    // Oculta las opciones que hoy no tienen ningún proyecto (p. ej. "En desarrollo").
+    buttons.forEach(btn => {
+      if (btn.dataset.value !== 'all' &&
+          !cards.some(card => matches(card, btn.dataset.filter, btn.dataset.value))) {
+        btn.hidden = true;
+      }
+    });
+
+    const applyFilters = () => {
+      let shown = 0;
+      cards.forEach(card => {
+        const visible = matches(card, 'category', active.category) &&
+                        matches(card, 'status', active.status);
+        card.hidden = !visible;
+        if (visible) {
+          shown++;
+          card.classList.add('visible'); // evita tarjetas invisibles por el reveal
+        }
+      });
+      countEl.textContent = shown === 0
+        ? 'No hay proyectos con esa combinación de filtros'
+        : `Mostrando ${shown} ${shown === 1 ? 'proyecto' : 'proyectos'}`;
+    };
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.filter;
+        active[key] = btn.dataset.value;
+        buttons
+          .filter(b => b.dataset.filter === key)
+          .forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        applyFilters();
+      });
+    });
+
+    filterBar.hidden = false;
+    applyFilters();
+  }
+
   // ── Count-up numbers ────────────────────────
   function animateCountUp(el, target, duration) {
     let start = 0;

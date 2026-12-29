@@ -41,16 +41,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=2026-12-29" />
+  <link rel="stylesheet" href="css/style.css?v=2026-12-29b" />
 </head>
 <body>
+
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
   <!-- Scroll Progress -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Custom Cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-trail" id="cursorTrail" aria-hidden="true"></div>
 
   <!-- ═══════════════════════════════════════════
        NAVIGATION
@@ -71,7 +73,7 @@
         <li><a href="#contacto" class="nav-cta">Contactar</a></li>
       </ul>
 
-      <button class="nav-burger" id="navBurger" aria-label="Abrir menú">
+      <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </nav>
@@ -89,7 +91,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenido" tabindex="-1">
 
     <!-- ═══════════════════════════════════════════
          HERO
@@ -806,9 +808,9 @@
           </a>
 
           <div class="contact-links">
-            <a href="https://github.com/jomrivas" target="_blank" rel="noopener" class="clink">GitHub</a>
-            <a href="https://www.linkedin.com/in/jomrivas00/" target="_blank" rel="noopener" class="clink">LinkedIn</a>
-            <a href="https://wa.me/+50377463701" target="_blank" rel="noopener" class="clink">WhatsApp</a>
+            <a href="https://github.com/jomrivas" target="_blank" rel="noopener" class="clink">GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+            <a href="https://www.linkedin.com/in/jomrivas00/" target="_blank" rel="noopener" class="clink">LinkedIn<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+            <a href="https://wa.me/+50377463701" target="_blank" rel="noopener" class="clink">WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
           </div>
         </div>
       </div>
@@ -834,6 +836,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=2026-12-29"></script>
+  <script src="js/main.js?v=2026-12-29b"></script>
 </body>
 </html>

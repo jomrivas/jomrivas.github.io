@@ -35,12 +35,22 @@
     document.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      cursor.classList.add('is-active');
+      cursorTrail.classList.add('is-active');
       cursor.style.left = mouseX + 'px';
       cursor.style.top  = mouseY + 'px';
       setTimeout(() => {
         cursorTrail.style.left = mouseX + 'px';
         cursorTrail.style.top  = mouseY + 'px';
       }, 80);
+    });
+
+    // Oculta el cursor al salir de la ventana
+    document.addEventListener('mouseout', (e) => {
+      if (!e.relatedTarget) {
+        cursor.classList.remove('is-active');
+        cursorTrail.classList.remove('is-active');
+      }
     });
 
     document.querySelectorAll('a, button').forEach(el => {
@@ -58,13 +68,19 @@
   // ── Mobile menu ─────────────────────────────
   const burger     = document.getElementById('navBurger');
   const mobileMenu = document.getElementById('mobileMenu');
+  const pageMain   = document.querySelector('main');
+  const pageFooter = document.querySelector('footer');
   let menuOpen = false;
 
   function toggleMenu(state) {
     menuOpen = state !== undefined ? state : !menuOpen;
     mobileMenu.classList.toggle('open', menuOpen);
-    burger.setAttribute('aria-expanded', menuOpen);
+    burger.setAttribute('aria-expanded', String(menuOpen));
+    burger.setAttribute('aria-label', menuOpen ? 'Cerrar menú' : 'Abrir menú');
     document.body.style.overflow = menuOpen ? 'hidden' : '';
+    // Con el menú abierto, el contenido de fondo no recibe foco
+    if (pageMain)   pageMain.inert   = menuOpen;
+    if (pageFooter) pageFooter.inert = menuOpen;
     // Animate burger
     const spans = burger.querySelectorAll('span');
     if (menuOpen) {
@@ -78,9 +94,19 @@
     }
   }
 
-  burger.addEventListener('click', () => toggleMenu());
+  burger.addEventListener('click', () => {
+    toggleMenu();
+    if (menuOpen) mobileMenu.querySelector('.mobile-link')?.focus();
+  });
   mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
     link.addEventListener('click', () => toggleMenu(false));
+  });
+  // Escape cierra el menú y devuelve el foco al botón
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuOpen) {
+      toggleMenu(false);
+      burger.focus();
+    }
   });
 
   // ── Reveal on scroll ────────────────────────
@@ -220,7 +246,10 @@
         e.preventDefault();
         const offset = 80; // nav height
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
+        window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+        // Lleva el foco a la sección para que el teclado continúe desde ahí
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
       }
     });
   });

@@ -188,23 +188,6 @@
     });
   }
 
-  // ── Skill bars ──────────────────────────────
-  const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll('.skill-fill').forEach((fill, i) => {
-          const width = fill.dataset.width;
-          setTimeout(() => {
-            fill.style.width = width + '%';
-          }, i * 150);
-        });
-        skillObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.2 });
-
-  document.querySelectorAll('.bento-cell').forEach(cell => skillObserver.observe(cell));
-
   // ── Active nav link highlight ────────────────
   const sections = document.querySelectorAll('section[id]');
   const navLinks  = document.querySelectorAll('.nav-link');

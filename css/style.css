@@ -30,6 +30,10 @@
   --status-done:   #34D399;
   --status-soon:   #A78BFA;
 
+  /* Niveles de habilidad (sección Habilidades · Núcleo) — siempre con texto */
+  --level-expert:   var(--cyan);
+  --level-advanced: var(--blue-text);
+
   --ff-display: 'Space Grotesk', sans-serif;
   --ff-body:    'Inter', sans-serif;
   --ff-mono:    'JetBrains Mono', monospace;
@@ -207,6 +211,13 @@ body {
   font-size: 0.78rem;
   color: var(--cyan);
   white-space: nowrap;
+}
+.about-langs {
+  font-family: var(--ff-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--mid);
+  margin-top: 1.25rem;
 }
 .about-chips {
   display: flex;
@@ -712,9 +723,11 @@ body {
   box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(26,108,246,0.15);
 }
 
-.bento-large  { grid-column: span 2; }
+.bento-grid  { grid-auto-flow: dense; }
+.bento-core  { grid-column: span 2; grid-row: span 2; }
 .bento-tall   { grid-row: span 2; }
 .bento-wide   { grid-column: span 2; }
+.bento-full   { grid-column: 1 / -1; }
 .bento-accent {
   background: linear-gradient(135deg, rgba(26,108,246,0.15), rgba(0,212,232,0.05));
   border-color: rgba(26,108,246,0.35);
@@ -729,27 +742,47 @@ body {
   color: var(--white);
 }
 
-/* Skill bars */
-.skill-list { display: flex; flex-direction: column; gap: 0.85rem; }
-.skill-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
+/* Núcleo: niveles cualitativos (Experto / Avanzado), siempre en texto */
+.bento-note {
   font-size: 0.85rem;
   color: var(--mid);
+  margin: -0.5rem 0 1.25rem;
 }
-.skill-bar {
-  height: 4px;
-  background: rgba(255,255,255,0.07);
-  border-radius: 2px;
-  overflow: hidden;
+.core-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 2rem;
 }
-.skill-fill {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, var(--blue), var(--cyan));
-  border-radius: 2px;
-  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+.core-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--white);
+}
+.level {
+  flex-shrink: 0;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.level-expert {
+  color: var(--level-expert);
+  border-color: var(--level-expert);
+  background: rgba(0,212,232,0.08);
+}
+.level-advanced {
+  color: var(--level-advanced);
+  border-color: rgba(77,141,255,0.45);
+  background: rgba(77,141,255,0.08);
 }
 
 /* Lang tags */
@@ -1196,6 +1229,13 @@ body {
   line-height: 1.8;
   margin-bottom: 2rem;
 }
+.volunteer-body + .volunteer-body { margin-top: -1rem; }
+.volunteer-body strong { color: var(--white); }
+.volunteer-link {
+  display: inline-block;
+  font-size: 0.85rem;
+  margin: -0.5rem 0 2rem;
+}
 
 .scout-values {
   display: flex;
@@ -1398,8 +1438,7 @@ body {
   .about-grid { grid-template-columns: 1fr; }
   .about-image-col { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; align-items: start; }
   .about-img-wrap { max-width: 300px; }
-  .bento-large { grid-column: span 1; }
-  .bento-wide  { grid-column: span 1; }
+  .bento-core  { grid-column: 1 / -1; grid-row: auto; }
   .bento-grid  { grid-template-columns: repeat(2,1fr); }
   .volunteer-wrap { grid-template-columns: 1fr; }
   .volunteer-visual { display: none; }
@@ -1421,6 +1460,8 @@ body {
 
   .bento-grid { grid-template-columns: 1fr; }
   .bento-tall { grid-row: auto; }
+  .bento-wide { grid-column: auto; }
+  .core-list  { grid-template-columns: 1fr; }
 
   .projects-grid { grid-template-columns: 1fr; }
   .card-featured { grid-column: span 1; }
